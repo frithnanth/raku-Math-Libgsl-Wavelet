@@ -4,19 +4,12 @@ unit module Math::Libgsl::Raw::Wavelet:ver<0.0.3>:auth<zef:FRITH>;
 
 use NativeCall;
 use Math::Libgsl::Raw::Matrix;
+use Math::Libgsl::Constants;
 
 constant GSLHELPER  = %?RESOURCES<libraries/gslhelper>;
 
 sub LIB {
-  run('/sbin/ldconfig', '-p', :chomp, :out)
-    .out
-    .slurp(:close)
-    .split("\n")
-    .grep(/^ \s+ libgsl\.so\. \d+ /)
-    .sort
-    .head
-    .comb(/\S+/)
-    .head;
+  $DYLIB-LOC
 }
 
 class gsl_wavelet_type is repr('CStruct') is export {
