@@ -1,6 +1,8 @@
 Revision history for Math-Libgsl-Wavelet
 
 {{$NEXT}}
+
+0.0.4  2026-12-22T12:02:36Z
     - Add support for MacOS
 
 0.0.3  2024-02-05T11:56:55Z
